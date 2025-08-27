@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Unggah Dataset - Analisis Sentimen KIP Kuliah{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-file-earmark-spreadsheet"></i> Unggah Dataset</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-info-circle"></i> Format File yang Didukung:</h6>
+                    <ul class="mb-0">
+                        <li>File harus dalam format CSV</li>
+                        <li>Harus memiliki kolom <code>text</code> yang berisi teks untuk dianalisis</li>
+                        <li>Contoh format: <a href="#" onclick="downloadSample()">Download contoh file CSV</a></li>
+                    </ul>
+                </div>
+                
+                <div id="dropArea" class="upload-area">
+                    <i class="bi bi-cloud-upload display-4 text-primary mb-3"></i>
+                    <h5>Seret dan lepas file CSV di sini</h5>
+                    <p class="text-muted">atau</p>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                    <button class="btn btn-outline-primary" onclick="document.getElementById('fileInput').click()">
+                        Pilih File
+                    </button>
+                    <p id="fileName" class="mt-2 text-muted"></p>
+                </div>
+                
+                <div class="mb-3 mt-4">
+                    <label class="form-label">Pilih Model:</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="batchModelType" id="batchNaiveBayes" value="naive_bayes" checked>
+                        <label class="form-check-label" for="batchNaiveBayes">
+                            Naive Bayes
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="batchModelType" id="batchSvm" value="svm">
+                        <label class="form-check-label" for="batchSvm">
+                            Support Vector Machine (SVM)
+                        </label>
+                    </div>
+                </div>
+                
+                <button id="uploadBtn" class="btn btn-primary w-100 mt-3" disabled>
+                    <i class="bi bi-play-circle"></i> Proses Dataset
+                </button>
+            </div>
+        </div>
+        
+        <div id="uploadLoading" class="text-center mt-4" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p class="mt-2">Sedang memproses dataset...</p>
+        </div>
+        
+        <div id="uploadResult" class="mt-4" style="display: none;"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function downloadSample() {
+    // Create sample CSV content
+    const csvContent = "text\n\"KIP Kuliah sangat membantu mahasiswa kurang mampu\"\n\"Proses pendaftaran KIP Kuliah terlalu rumit\"\n\"Program KIP Kuliah memberikan harapan baru\"\n\"Informasi tentang KIP Kuliah tidak jelas\"\n\"Saya sangat bersyukur mendapatkan KIP Kuliah\"";
+    
+    // Create download link
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.setAttribute('hidden', '');
+    a.setAttribute('href', url);
+    a.setAttribute('download', 'contoh_dataset_kip_kuliah.csv');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+// Event listener untuk file input
+document.getElementById('fileInput').addEventListener('change', function(e) {
+    if (this.files.length > 0) {
+        document.getElementById('fileName').textContent = this.files[0].name;
+        document.getElementById('uploadBtn').disabled = false;
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Tentang - Analisis Sentimen KIP Kuliah{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-info-circle"></i> Tentang Aplikasi</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Analisis Sentimen KIP Kuliah</h5>
+                <p class="card-text">
+                    Aplikasi web ini dirancang untuk menganalisis sentimen masyarakat mengenai program 
+                    Kartu Indonesia Pintar Kuliah (KIP Kuliah) menggunakan teknik machine learning. 
+                    Aplikasi ini dapat mengklasifikasikan ulasan menjadi tiga kategori sentimen: 
+                    Positif, Netral, dan Negatif.
+                </p>
+                
+                {% if performance %}
+                <h5 class="mt-4">Performa Model</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-success text-white">
+                                <h6 class="mb-0">Naive Bayes</h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Akurasi
+                                        <span class="badge bg-primary rounded-pill">{{ "%.2f"|format(performance.naive_bayes.accuracy * 100) }}%</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Presisi
+                                        <span class="badge bg-primary rounded-pill">{{ "%.2f"|format(performance.naive_bayes.precision * 100) }}%</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Recall
+                                        <span class="badge bg-primary rounded-pill">{{ "%.2f"|format(performance.naive_bayes.recall * 100) }}%</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        F1-Score
+                                        <span class="badge bg-primary rounded-pill">{{ "%.2f"|format(performance.naive_bayes.f1_score * 100) }}%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">SVM</h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Akurasi
+                                        <span class="badge bg-primary rounded-pill">{{ "%.2f"|format(performance.svm.accuracy * 100) }}%</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Presisi
+                                        <span class="badge bg-primary rounded-pill">{{ "%.2f"|format(performance.svm.precision * 100) }}%</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Recall
+                                        <span class="badge bg-primary rounded-pill">{{ "%.2f"|format(performance.svm.recall * 100) }}%</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        F1-Score
+                                        <span class="badge bg-primary rounded-pill">{{ "%.2f"|format(performance.svm.f1_score * 100) }}%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <h5 class="mt-4">Metodologi</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">Algoritma yang Digunakan</h6>
+                                <ul>
+                                    <li>Naive Bayes Classifier</li>
+                                    <li>Support Vector Machine (SVM)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title">Teknik Preprocessing</h6>
+                                <ul>
+                                    <li>Case Folding</li>
+                                    <li>Tokenization</li>
+                                    <li>Stopword Removal</li>
+                                    <li>Stemming</li>
+                                    <li>TF-IDF Vectorization</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h5 class="mt-4">Fitur Utama</h5>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-chat-left-text display-6 text-primary mb-3"></i>
+                                <h6>Analisis Teks Tunggal</h6>
+                                <p class="small">Analisis sentimen dari input teks langsung</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-file-earmark-spreadsheet display-6 text-primary mb-3"></i>
+                                <h6>Analisis Batch</h6>
+                                <p class="small">Unggah dan analisis dataset dalam format CSV</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-pie-chart display-6 text-primary mb-3"></i>
+                                <h6>Visualisasi Data</h6>
+                                <p class="small">Tampilkan hasil dalam bentuk grafik dan chart</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h5 class="mt-4">Teknologi yang Digunakan</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-group">
+                            <li class="list-group-item">Python 3.x</li>
+                            <li class="list-group-item">Flask Web Framework</li>
+                            <li class="list-group-item">Scikit-learn</li>
+                            <li class="list-group-item">NLTK</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-group">
+                            <li class="list-group-item">Pandas & NumPy</li>
+                            <li class="list-group-item">Matplotlib</li>
+                            <li class="list-group-item">Bootstrap 5</li>
+                            <li class="list-group-item">JavaScript</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h5 class="mt-4">Sumber Data</h5>
+                <p>
+                    Data training untuk model machine learning dikumpulkan dari berbagai sumber 
+                    termasuk media sosial, forum diskusi, dan ulasan online mengenai program KIP Kuliah.
+                </p>
+                
+                <div class="alert alert-info mt-4">
+                    <h6><i class="bi bi-github"></i> Open Source</h6>
+                    <p>
+    Aplikasi ini bersifat <b>open source</b> dan dapat dikembangkan lebih lanjut. 
+    Kode sumber tersedia di repository GitHub. 
+    Untuk mendapatkan source code, silakan hubungi WhatsApp: 
+    <a href="https://wa.me/6285867431606" target="_blank">085867431606</a>.
+</p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
